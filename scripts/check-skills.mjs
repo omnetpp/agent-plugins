@@ -2,8 +2,7 @@
 // Checks the published skills against the rules in AGENTS.md. Exit 1 on any finding.
 // - plugins.json and plugins/ list the same plugins; every skill folder has a SKILL.md.
 // - SKILL.md frontmatter: name equals the folder name; the description says when to use it.
-// - A skill names only skills of its own plugin or of the plugins it depends on. A skill of a
-//   plugin that depends on it may appear only as an example or optional pointer, on a line
+// - A skill published elsewhere may appear only as an example or optional pointer, on a line
 //   with "e.g." or "if installed". Retired skill names may not appear at all.
 // - No private paths or names in anything that is published.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -21,6 +20,8 @@ const RETIRED = [
   'omnetpp-fingerprint-testing', 'omnetpp-git-workflow', 'omnetpp-branch-cleanup',
   'omnetpp-branch-rebase',
 ];
+// Skills of other marketplaces; a public skill may only point to them as an option.
+const EXTERNAL = ['simu5g-dev', 'simu5g-fingerprint-testing'];
 const PRIVATE = [/\/home\/[a-z]/, /~\/(w|projects)\//, /\bai-logs\b/, /\bai-plans\b/, /\brhornig\b/i, /\bandras\b/i];
 const OPTIONAL_POINTER = /\be\.g\.|if installed/i;
 const WHEN_TO_USE = /\bUse\s+(when|at|before|for|together)\b/;
@@ -83,24 +84,13 @@ for (const p of plugins) {
   }
 }
 
-const deps = new Map(plugins.map((p) => [p.name, p.dependencies]));
-const closure = (name, seen = new Set()) => {
-  for (const d of deps.get(name) ?? []) if (!seen.has(d)) closure(d, seen.add(d));
-  return seen;
-};
-
-// Cross-references and retired names, in every text file of each plugin's skills.
+// External and retired skill names, in every text file of the skills.
 for (const p of plugins) {
-  const reachable = closure(p.name).add(p.name);
   for (const file of walk(join(root, 'plugins', p.name, 'skills')).filter(isText)) {
     readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
-      for (const [skill, plugin] of owner) {
-        if (reachable.has(plugin) || !tokenRe(skill).test(line)) continue;
-        const downward = closure(plugin).has(p.name);
-        if (!downward) report(file, i + 1, `names ${skill} (plugin ${plugin}), which ${p.name} does not depend on`);
-        else if (!OPTIONAL_POINTER.test(line))
-          report(file, i + 1, `names ${skill} of the dependent plugin ${plugin}; write it as an example ("e.g.") or "if installed"`);
-      }
+      for (const e of EXTERNAL)
+        if (tokenRe(e).test(line) && !OPTIONAL_POINTER.test(line))
+          report(file, i + 1, `names ${e}, which is not published here; write it as an example ("e.g.") or "if installed"`);
       for (const r of RETIRED) if (tokenRe(r).test(line)) report(file, i + 1, `names the retired skill ${r}`);
     });
   }

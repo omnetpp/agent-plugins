@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "omnetpp",
   "version": "1.0.1",
-  "description": "OMNeT++ model development: NED/MSG/INI lint feedback after edits, a NED/MSG/INI language server, the omnetpp MCP server, and skills for model development, coding conventions, debugging, documentation generation and the OMNeT++ tools.",
+  "description": "OMNeT++ model development: NED/MSG/INI lint feedback after edits, a NED/MSG/INI language server, the omnetpp MCP server, and skills for model development, coding conventions, debugging, documentation generation, the OMNeT++ tools, model library maintenance (working rules, fingerprint testing, refactoring, git workflow, branch cleanup and rebase, review briefs) and INET Framework development (build environment, test suites, fingerprint and statistical tests, module development, release notes, showcases).",
   "author": {
     "name": "OpenSim Ltd.",
     "url": "https://omnetpp.org"
@@ -16,6 +16,11 @@
     "msg",
     "ini",
     "simulation",
-    "discrete-event"
+    "discrete-event",
+    "inet",
+    "network-simulation",
+    "fingerprint",
+    "refactoring",
+    "git"
   ]
 }

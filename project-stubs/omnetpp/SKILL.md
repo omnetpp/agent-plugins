@@ -15,17 +15,16 @@ description: >
 
 ## Get the plugins
 
-The `dev-*` skills come from the `omnetpp-dev` plugin of the OMNeT++ agent plugins
-(marketplace `omnetpp`, github.com/omnetpp/agent-plugins). If the `dev-design` skill is not
-available, it is not installed. Tell the user to install it (Claude Code):
+The `dev-*` skills come from the OMNeT++ agent plugin `omnetpp` (marketplace `omnetpp`,
+github.com/omnetpp/agent-plugins). If the `dev-design` skill is not available, it is not
+installed. Tell the user to install it (Claude Code):
 
 ```bash
 claude plugin marketplace add omnetpp/agent-plugins
-claude plugin install omnetpp-dev@omnetpp
+claude plugin install omnetpp@omnetpp
 ```
 
-It brings the `omnetpp` plugin along, whose lint hook and language server also help with
-the NED/MSG/INI files of the samples. Other agents: see the README of that repository.
+Its lint hook and language server also help with the NED/MSG/INI files of the samples. Other agents: see the README of that repository.
 
 ## Which skills apply here
 

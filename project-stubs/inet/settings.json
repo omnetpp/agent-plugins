@@ -8,8 +8,6 @@
     }
   },
   "enabledPlugins": {
-    "omnetpp@omnetpp": true,
-    "omnetpp-dev@omnetpp": true,
-    "inet@omnetpp": true
+    "omnetpp@omnetpp": true
   }
 }

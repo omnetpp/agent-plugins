@@ -7,7 +7,7 @@ description: >
   (test selection, dependency-store scoping, baseline re-recording, validation messages).
   Use when asked to clean up, reorganize, or validate a feature/topic branch of a
   simulation project and opp_repl is available. For rebasing onto a moved main branch use
-  omnetpp-model-branch-rebase; for the INET CLI-based playbook see inet-branch-cleanup (if installed).
+  omnetpp-model-branch-rebase; for the INET CLI-based playbook see inet-branch-cleanup.
 ---
 
 # Branch cleanup for simulation models (opp_repl)
@@ -20,9 +20,9 @@ places where the generic procedures say "regression tests", "baselines" and "tes
 
 This skill needs [opp_repl](https://github.com/omnetpp/opp_repl) (`pip install opp_repl`,
 Python 3.10+), preferably connected to the agent through its MCP server (see its
-`doc/mcp_server.md`). The OMNeT++ agent plugins do not install or configure it. If it is not
+`doc/mcp_server.md`). The OMNeT++ agent plugin does not install or configure it. If it is not
 available, tell the user instead of improvising a replacement. For INET, the CLI-based
-`inet-branch-cleanup` playbook (if installed) needs no opp_repl.
+`inet-branch-cleanup` playbook needs no opp_repl.
 
 ## Test infrastructure
 

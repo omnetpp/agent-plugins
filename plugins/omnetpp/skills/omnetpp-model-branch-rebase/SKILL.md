@@ -19,7 +19,7 @@ supplies the simulation-model bindings for the places where the generic procedur
 
 This skill needs [opp_repl](https://github.com/omnetpp/opp_repl) (`pip install opp_repl`,
 Python 3.10+), preferably connected to the agent through its MCP server (see its
-`doc/mcp_server.md`). The OMNeT++ agent plugins do not install or configure it. If it is not
+`doc/mcp_server.md`). The OMNeT++ agent plugin does not install or configure it. If it is not
 available, tell the user instead of improvising a replacement.
 
 ## Test infrastructure

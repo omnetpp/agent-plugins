@@ -1,1 +1,0 @@
-- AI agent skills and tools: the OMNeT++ agent plugins `omnetpp`, `omnetpp-dev`, `inet` and `simu5g` from the `omnetpp` marketplace ([github.com/omnetpp/agent-plugins](https://github.com/omnetpp/agent-plugins)); start every task with the `simu5g-dev` skill.

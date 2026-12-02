@@ -8,22 +8,7 @@
     {
       "name": "omnetpp",
       "source": "./plugins/omnetpp",
-      "description": "OMNeT++ model development: NED/MSG/INI lint feedback after edits, a NED/MSG/INI language server, the omnetpp MCP server, and skills for model development, coding conventions, debugging, documentation generation and the OMNeT++ tools."
-    },
-    {
-      "name": "omnetpp-dev",
-      "source": "./plugins/omnetpp-dev",
-      "description": "Skills for maintainers of OMNeT++ model libraries: working rules, fingerprint testing, behavior-preserving refactoring, git workflow, test-driven branch cleanup and rebase, and reviewer's briefs."
-    },
-    {
-      "name": "inet",
-      "source": "./plugins/inet",
-      "description": "Skills for INET Framework development: build environment, module/unit/protocol test suites, protocol conformance test planning, fingerprint and statistical tests, module development, branch cleanup, release notes and showcases."
-    },
-    {
-      "name": "simu5g",
-      "source": "./plugins/simu5g",
-      "description": "Skills for Simu5G development: architecture rules, code style, build and test rules, and the Simu5G fingerprint tests."
+      "description": "OMNeT++ model development: NED/MSG/INI lint feedback after edits, a NED/MSG/INI language server, the omnetpp MCP server, and skills for model development, coding conventions, debugging, documentation generation, the OMNeT++ tools, model library maintenance (working rules, fingerprint testing, refactoring, git workflow, branch cleanup and rebase, review briefs) and INET Framework development (build environment, test suites, fingerprint and statistical tests, module development, release notes, showcases)."
     }
   ]
 }

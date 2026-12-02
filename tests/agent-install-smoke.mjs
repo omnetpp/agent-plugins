@@ -76,9 +76,8 @@ const AGENTS = [
     env: (home) => ({ CLAUDE_CONFIG_DIR: join(home, 'claude') }),
     test(run) {
       step(this.label, 'adds the marketplace', run('plugin', 'marketplace', 'add', root));
-      // Claude resolves dependencies, so the plugin at the end of the chain brings the rest.
       const last = plugins.at(-1).name;
-      step(this.label, `installs ${last} with its dependencies`, run('plugin', 'install', id(last), '--scope', 'user'));
+      step(this.label, `installs ${last}`, run('plugin', 'install', id(last), '--scope', 'user'));
       const list = run('plugin', 'list').out;
       for (const p of plugins) {
         const entry = list.split('❯').find((e) => e.trim().startsWith(id(p.name))) ?? '';

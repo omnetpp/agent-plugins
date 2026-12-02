@@ -14,17 +14,16 @@ description: >
 
 ## Get the plugins
 
-The detailed skills come from the OMNeT++ agent plugins (marketplace `omnetpp`,
+The detailed skills come from the OMNeT++ agent plugin `omnetpp` (marketplace `omnetpp`,
 github.com/omnetpp/agent-plugins). If the `inet-fingerprint-testing` skill is not available,
-they are not installed. Tell the user to install them (Claude Code):
+it is not installed. Tell the user to install it (Claude Code):
 
 ```bash
 claude plugin marketplace add omnetpp/agent-plugins
-claude plugin install inet@omnetpp
+claude plugin install omnetpp@omnetpp
 ```
 
-`inet` brings `omnetpp` and `omnetpp-dev` along. Other agents: see the README of
-that repository.
+Other agents: see the README of that repository.
 
 ## Which skills apply here
 

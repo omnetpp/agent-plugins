@@ -34,7 +34,7 @@ if unsure. Run the full suite in the **foreground and wait** (it is large; see b
 
 This skill needs [opp_repl](https://github.com/omnetpp/opp_repl) (`pip install opp_repl`,
 Python 3.10+), connected to the agent through its MCP server (see its `doc/mcp_server.md`).
-The OMNeT++ agent plugins do not install or configure it. If it is not available, tell the
+The OMNeT++ agent plugin does not install or configure it. If it is not available, tell the
 user. REFERENCE.md has a CLI fallback for when the MCP session is unusable.
 
 ## Preconditions (verify before starting)
